@@ -1,6 +1,6 @@
 [package]
 name = "unycfd"
-version = "1.0.2"
+version = "1.0.3"
 edition = "2024"
 license = "BSD-3-Clause"
 repository = "https://github.com/unycfd/unycfd"
@@ -14,7 +14,7 @@ name = "unycfd"
 path = "src/main.rs"
 
 [dependencies]
-libcfd = { package = "unycfd-libcfd", version = "0.3.0", path = "../libcfd" }
+libcfd = "0.3.0"
 tokio = { version = "1.53", default-features = false, features = [
     "rt",
     "net",

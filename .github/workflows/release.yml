@@ -93,7 +93,7 @@ jobs:
             exit 0
           fi
 
-          for pkg_dir in crates/libcfd-rpc crates/libcfd crates/unycfd; do
+          for pkg_dir in crates/unycfd; do
             name=$(sed -n 's/^name = "\(.*\)"/\1/p' "$pkg_dir/Cargo.toml" | head -n1)
             version=$(sed -n 's/^version = "\(.*\)"/\1/p' "$pkg_dir/Cargo.toml" | head -n1)
             status=$(curl -s -o /dev/null -w "%{http_code}" -A "unycfd-release-ci" "https://crates.io/api/v1/crates/${name}/${version}")
@@ -102,6 +102,5 @@ jobs:
             else
               echo "Publishing $name $version to crates.io..."
               cargo publish -p "$name"
-              sleep 10
             fi
           done

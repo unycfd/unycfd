@@ -331,10 +331,10 @@ where
     let mut response_headers = HeaderMap::new();
     for h in parsed_resp.headers.iter() {
         if h.name.eq_ignore_ascii_case("transfer-encoding") {
-            if let Ok(v) = std::str::from_utf8(h.value) {
-                if v.to_ascii_lowercase().contains("chunked") {
-                    is_chunked = true;
-                }
+            if let Ok(v) = std::str::from_utf8(h.value)
+                && v.to_ascii_lowercase().contains("chunked")
+            {
+                is_chunked = true;
             }
             continue;
         }

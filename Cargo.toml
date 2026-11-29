@@ -1,7 +1,5 @@
 [workspace]
 members = [
-    "crates/libcfd-rpc",
-    "crates/libcfd",
     "crates/unycfd",
 ]
 default-members = ["crates/unycfd"]
