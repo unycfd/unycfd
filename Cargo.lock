@@ -339,8 +339,7 @@ checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
 [[package]]
 name = "libcfd"
 version = "0.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d88ee2f2383544ddb03e58badbd8bf4d7a41bc2f7490dfe66daff597ef21ec8d"
+source = "git+https://github.com/michacassola/libcfd.git?branch=feat%2Fha-connections#525d162dfa162c3e214a3f1f41ec504fb0e08a8b"
 dependencies = [
  "base64",
  "bytes",
@@ -367,8 +366,7 @@ dependencies = [
 [[package]]
 name = "libcfd-rpc"
 version = "0.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b54aa81114ad21c1aefa6331c7cc87d3bc11baf2cf7e7bd1e8e029da8f82daa1"
+source = "git+https://github.com/michacassola/libcfd.git?branch=feat%2Fha-connections#525d162dfa162c3e214a3f1f41ec504fb0e08a8b"
 dependencies = [
  "capnp",
  "capnpc",
@@ -924,7 +922,7 @@ checksum = "8ecb6da28b8a351d773b68d5825ac39017e680750f980f3a1a85cd8dd28a47c1"
 
 [[package]]
 name = "unycfd"
-version = "1.0.3"
+version = "1.0.4"
 dependencies = [
  "futures-util",
  "http",

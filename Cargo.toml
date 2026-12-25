@@ -11,3 +11,6 @@ lto = "fat"
 codegen-units = 1
 panic = "abort"
 strip = "symbols"
+
+[patch.crates-io]
+libcfd = { git = "https://github.com/michacassola/libcfd.git", branch = "feat/ha-connections" }

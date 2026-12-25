@@ -8,6 +8,7 @@ pub struct CliOptions {
     pub protocol: Option<String>,
     pub edge_ip_version: Option<String>,
     pub region: Option<String>,
+    pub ha_connections: Option<u8>,
     pub log_level: Option<String>,
     pub tunnel_id: Option<String>,
     pub show_help: bool,
@@ -39,6 +40,9 @@ impl CliOptions {
                 }
                 Long("region") => {
                     options.region = Some(parser.value()?.parse()?);
+                }
+                Long("ha-connections") => {
+                    options.ha_connections = Some(parser.value()?.parse()?);
                 }
                 Long("loglevel") | Long("log-level") => {
                     options.log_level = Some(parser.value()?.parse()?);
@@ -98,6 +102,7 @@ OPTIONS:
         --edge-ip-version <auto|4|6>
                                   Edge IP address version preference
         --region <REGION>         Edge region override
+        --ha-connections <N>      Number of HA edge connections (default: 4)
         --loglevel <LEVEL>        Log level: error, warn, info, debug, trace (default: info)
     -h, --help                    Print help information
     -V, --version                 Print version information

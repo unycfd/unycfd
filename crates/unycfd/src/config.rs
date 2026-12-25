@@ -21,6 +21,9 @@ pub struct Config {
     #[serde(default)]
     pub region: Option<String>,
 
+    #[serde(rename = "ha-connections", default)]
+    pub ha_connections: Option<u8>,
+
     #[serde(default)]
     pub ingress: Vec<IngressRule>,
 }

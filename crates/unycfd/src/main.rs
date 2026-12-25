@@ -193,7 +193,9 @@ async fn async_main(cli: CliOptions) -> Result<(), Box<dyn std::error::Error + S
         _ => Transport::Auto,
     };
 
-    tracing::info!("using transport: {:?}", transport);
+    let ha_connections = cli.ha_connections.or(config.ha_connections).unwrap_or(4).max(1);
+
+    tracing::info!("using transport: {:?}, ha_connections: {}", transport, ha_connections);
 
     // Setup edge options and callbacks
     let on_remote_cfg = Arc::new(|cfg: RemoteConfiguration| {
@@ -216,6 +218,7 @@ async fn async_main(cli: CliOptions) -> Result<(), Box<dyn std::error::Error + S
         configuration_json: ingress_json.into_bytes(),
         on_remote_configuration: Some(on_remote_cfg),
         on_connected: Some(on_connected),
+        ha_connections,
         ..EdgeOptions::default()
     };
 
