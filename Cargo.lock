@@ -340,7 +340,7 @@ checksum = "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
 [[package]]
 name = "libcfd"
 version = "0.4.1"
-source = "git+https://github.com/michacassola/libcfd.git?branch=feat%2Fha-connections#57f5e106aa715a97f5db81377217dc830eb8d52f"
+source = "git+https://github.com/michacassola/libcfd.git?branch=feat%2Fha-connections#62488f3bc517f8264718e1ef2df89607cae4edf8"
 dependencies = [
  "base64",
  "bytes",
@@ -368,7 +368,7 @@ dependencies = [
 [[package]]
 name = "libcfd-rpc"
 version = "0.4.1"
-source = "git+https://github.com/michacassola/libcfd.git?branch=feat%2Fha-connections#57f5e106aa715a97f5db81377217dc830eb8d52f"
+source = "git+https://github.com/michacassola/libcfd.git?branch=feat%2Fha-connections#62488f3bc517f8264718e1ef2df89607cae4edf8"
 dependencies = [
  "capnp",
  "capnpc",
